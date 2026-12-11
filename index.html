@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Periodic Table (course sheet)</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:1000px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:170px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:12px}
+.cell{background:#0d1017;border:1px solid var(--line);border-radius:6px;padding:3px 2px;text-align:center;font-size:11px;line-height:1.15;min-height:44px}
+.cell b{display:block;font-size:13px}
+.cell span{color:var(--dim);font-size:9px}
+.cell.alkali{border-color:#f0a05a}.cell.alkaline{border-color:#f0d05a}.cell.halogen{border-color:#8ad0a0}
+.cell.noble{border-color:#8aa6f0}.cell.transition{border-color:#c08af0}.cell.metalloid{border-color:#7ad0d0}
+.out{margin-top:12px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--dim);font-weight:500}
+.err{color:#ff8a8a}
+footer{max-width:1000px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Periodic Table — the course sheet</h1>
+  <p>Only the elements the Thanawiya chemistry course uses, with the atomic masses on the sheet, their group and period, and the particles in the atom or ion. Built by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Find an element</h2>
+    <div class="row">
+      <label>Symbol, name or category<input id="q" type="text" value="Fe"></label>
+      <button id="btnSearch">Search</button>
+      <label>Or by atomic number<input id="zn" type="number" min="1" max="118" value="8"></label>
+      <button id="btnZ">Look up</button>
+    </div>
+    <div class="out" id="outOne"></div>
+  </section>
+  <section class="card">
+    <h2>2. The table</h2>
+    <p class="hint">Laid out by group and period. Cells are coloured by category; the course sheet has gaps where the rare elements would be.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="card">
+    <h2>3. Particles in an atom or ion</h2>
+    <div class="row">
+      <label>Symbol<input id="psym" type="text" value="Na"></label>
+      <label>Charge (0 for neutral)<input id="pch" type="number" value="1"></label>
+      <button id="btnP">Count them</button>
+    </div>
+    <div class="out" id="outP"></div>
+  </section>
+</main>
+<footer>Amer Karim · periodic table · the 31 elements on the course sheet, not all 118.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function table(el, rows){ var h = '<table>'; rows.forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }); el.innerHTML = h + '</table>'; }
+function show(e){
+  table($('outOne'), [
+    ['Name', e.name],
+    ['Symbol', '<b>' + e.sym + '</b>'],
+    ['Atomic number', e.z],
+    ['Relative atomic mass', e.mass],
+    ['Group', e.group],
+    ['Period', e.period],
+    ['Category', e.cat]
+  ]);
+}
+$('btnSearch').onclick = function(){
+  var hits = TableLib.search($('q').value);
+  if (!hits.length) { fail($('outOne'), 'Nothing on the course sheet matches that.'); return; }
+  if (hits.length === 1) { show(hits[0]); return; }
+  var h = '<table><tr><th>Symbol</th><th>Name</th><th>Z</th><th>Mass</th><th>Category</th></tr>';
+  hits.forEach(function (e) { h += '<tr><td><b>' + e.sym + '</b></td><td>' + e.name + '</td><td>' + e.z + '</td><td>' + e.mass + '</td><td>' + e.cat + '</td></tr>'; });
+  $('outOne').innerHTML = h + '</table>';
+};
+$('btnZ').onclick = function(){
+  var r = TableLib.byNumber(Number($('zn').value));
+  if (!r.ok) { fail($('outOne'), r.reason); return; }
+  show(r.element);
+};
+$('btnP').onclick = function(){
+  var r = TableLib.particles($('psym').value, Number($('pch').value));
+  if (!r.ok) { fail($('outP'), r.reason); return; }
+  table($('outP'), [
+    ['Element', r.element.name + ' (' + r.element.sym + ')'],
+    ['Protons', r.protons],
+    ['Neutrons', r.neutrons + ' (mass ' + r.element.mass + ' minus ' + r.protons + ')'],
+    ['Electrons', r.electrons + (r.charge ? ' (charge ' + (r.charge > 0 ? '+' : '') + r.charge + ')' : '')]
+  ]);
+};
+(function buildGrid(){
+  var cells = {};
+  TableLib.ELEMENTS.forEach(function (e) { cells[e.group + ':' + e.period] = e; });
+  var html = '';
+  for (var p = 1; p <= 6; p++) {
+    for (var g = 1; g <= 18; g++) {
+      var e = cells[g + ':' + p];
+      if (!e) { html += '<div class="cell" style="opacity:.25"></div>'; continue; }
+      var cls = e.cat.indexOf('alkali') === 0 ? 'alkali' : (e.cat.indexOf('alkaline') === 0 ? 'alkaline' : (e.cat === 'halogen' ? 'halogen' : (e.cat === 'noble gas' ? 'noble' : (e.cat === 'transition metal' ? 'transition' : (e.cat === 'metalloid' ? 'metalloid' : '')))));
+      html += '<div class="cell ' + cls + '" title="' + e.name + '"><b>' + e.sym + '</b><span>' + e.z + '</span><span>' + e.mass + '</span></div>';
+    }
+  }
+  $('grid').innerHTML = html;
+})();
+$('btnSearch').onclick(); $('btnP').onclick();
+</script>
+</body>
+</html>

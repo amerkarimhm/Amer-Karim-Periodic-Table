@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-periodic-table",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The periodic table of the Thanawiya course sheet: masses, groups, periods and particles in the atom, by Amer Karim",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
