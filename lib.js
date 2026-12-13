@@ -43,18 +43,18 @@
   function bySymbol(sym) {
     var s = String(sym).trim();
     for (var i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].sym.toLowerCase() === s.toLowerCase()) return { ok: true, element: ELEMENTS[i] };
-    return { ok: false, reason: 'There is no element with the symbol ' + s + ' on the course sheet.' };
+    return { ok: false, reason: 'لا يوجد عنصر بهذا الرمز في ورقة المقرر.' };
   }
 
   function byName(name) {
     var n = String(name).trim().toLowerCase();
     for (var i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].name === n) return { ok: true, element: ELEMENTS[i] };
-    return { ok: false, reason: 'There is no element called ' + name + ' on the course sheet.' };
+    return { ok: false, reason: 'لا يوجد عنصر بهذا الاسم في ورقة المقرر.' };
   }
 
   function byNumber(z) {
     for (var i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].z === Number(z)) return { ok: true, element: ELEMENTS[i] };
-    return { ok: false, reason: 'There is no element with atomic number ' + z + ' on the course sheet.' };
+    return { ok: false, reason: 'لا يوجد عنصر بهذا العدد الذري في ورقة المقرر.' };
   }
 
   // Free search over symbol, name and category.
@@ -80,7 +80,7 @@
     var r = bySymbol(sym);
     if (!r.ok) return r;
     var c = charge === undefined ? 0 : Number(charge);
-    if (!isFinite(c)) return { ok: false, reason: 'The charge must be a number, 0 for a neutral atom.' };
+    if (!isFinite(c)) return { ok: false, reason: 'الشحنة يجب أن تكون عددًا، و0 للذرة المتعادلة.' };
     var e = r.element;
     var neutrons = Math.round(e.mass) - e.z;
     return { ok: true, element: e, protons: e.z, neutrons: neutrons, electrons: e.z - c, charge: c };
