@@ -118,7 +118,7 @@ $('btnP').onclick = function(){
     ['العنصر', arName(r.element) + ' (' + ltr(r.element.sym) + ')'],
     ['البروتونات', ltr(r.protons)],
     ['النيوترونات', ltr(r.neutrons)],
-    ['الحساب', ltr('الكتلة ' + Math.round(r.element.mass) + ' − ' + r.protons + ' = ' + r.neutrons)],
+    ['الحساب (الكتلة ناقص البروتونات)', ltr(Math.round(r.element.mass) + ' − ' + r.protons + ' = ' + r.neutrons)],
     ['الإلكترونات', ltr(r.electrons)],
     ['الشحنة', ltr(r.charge > 0 ? '+' + r.charge : String(r.charge))]
   ];
