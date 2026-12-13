@@ -19,7 +19,7 @@ main{max-width:1000px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
 input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:170px;direction:ltr;unicode-bidi:isolate;text-align:left}
 button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:12px;direction:ltr}
 .cell{background:#0d1017;border:1px solid var(--line);border-radius:6px;padding:3px 2px;text-align:center;font-size:11px;line-height:1.15;min-height:44px;direction:ltr;unicode-bidi:isolate}
 .cell b{display:block;font-size:13px}
 .cell span{color:var(--dim);font-size:9px}
@@ -54,7 +54,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-
   </section>
   <section class="card">
     <h2>٢. الجدول</h2>
-    <p class="hint">مرتب بالمجموعة والدورة. تُلوَّن الخلايا حسب الفئة، وفي ورقة المقرر فراغات حيث توجد العناصر النادرة.</p>
+    <p class="hint">مرتب بالمجموعة والدورة، والمجموعة الأولى على اليسار كما في الجدول المطبوع. تُلوَّن الخلايا حسب الفئة، وفي ورقة المقرر فراغات حيث توجد العناصر النادرة.</p>
     <div class="grid" id="grid"></div>
   </section>
   <section class="card">
